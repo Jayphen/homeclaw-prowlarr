@@ -6,12 +6,11 @@ description: >-
   a movie, TV show, book, game, or torrent. Also use when someone wants to
   request a movie or TV show be added to the media library.
 allowed-domains:
-  - ${PROWLARR_HOST}
-  - ${OVERSEERR_HOST}
+  - ${PROWLARR_URL}
+  - ${OVERSEERR_URL}
 metadata:
   requires:
     env:
-      - PROWLARR_HOST
       - PROWLARR_URL
       - PROWLARR_API_KEY
 ---
@@ -26,19 +25,15 @@ request movies/TV via Overseerr.
 The skill needs these env vars in `.env`:
 
 ```
-PROWLARR_HOST=prowlarr.example.com
 PROWLARR_URL=https://prowlarr.example.com
 PROWLARR_API_KEY=your-api-key
 
 # Optional — only needed for movie/TV requests
-OVERSEERR_HOST=overseerr.example.com
 OVERSEERR_URL=https://overseerr.example.com
 OVERSEERR_API_KEY=your-api-key
 ```
 
-The `_HOST` vars are used for domain allowlisting. The `_URL` vars are used
-in API calls. `OVERSEERR_*` vars are optional -- only needed for request
-functionality.
+`OVERSEERR_*` vars are optional -- only needed for request functionality.
 
 ## Prowlarr: Searching
 
